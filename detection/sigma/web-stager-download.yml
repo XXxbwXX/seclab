@@ -1,0 +1,19 @@
+title: Web 参数里出现下载执行（落地脚本）
+id: 7c2f9b10-0003-4a00-9000-000000000003
+status: experimental
+description: URL 里同时出现 curl/wget 和 http，通常是命令注入后拉取脚本执行
+author: 心不稳（自建演练环境）
+date: 2026/12/13
+logsource:
+    category: webserver
+detection:
+    selection:
+        uri|re: '(?i)(curl|wget)[+%20][^"\s]*https?'
+    condition: selection
+fields:
+    - src_ip
+    - uri
+level: critical
+tags:
+    - attack.command_and_control
+    - attack.t1105

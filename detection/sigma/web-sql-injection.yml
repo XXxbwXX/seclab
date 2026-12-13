@@ -1,0 +1,24 @@
+title: Web 访问日志中的 SQL 注入尝试
+id: 7c2f9b10-0001-4a00-9000-000000000001
+status: experimental
+description: URI 里出现 UNION SELECT、单引号或 SQL 注释符，典型的注入探测
+references:
+    - https://attack.mitre.org/techniques/T1190/
+author: 心不稳（自建演练环境）
+date: 2026/12/13
+logsource:
+    category: webserver
+detection:
+    selection:
+        uri|re: '(?i)(union(\s|\+|%20)+select|%27|--(\s|\+|%00))'
+    condition: selection
+fields:
+    - src_ip
+    - uri
+    - status
+falsepositives:
+    - 正常搜索词里带单引号（例如搜 O'Reilly）
+level: high
+tags:
+    - attack.initial_access
+    - attack.t1190
