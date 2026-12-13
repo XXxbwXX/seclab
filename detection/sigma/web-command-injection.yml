@@ -1,0 +1,24 @@
+title: Web 参数中的命令注入特征
+id: 7c2f9b10-0002-4a00-9000-000000000002
+status: experimental
+description: URL 参数里出现命令分隔符（分号、竖线、反引号、$(），常见于 ping/诊断类功能
+references:
+    - https://attack.mitre.org/techniques/T1059/
+author: 心不稳（自建演练环境）
+date: 2026/12/13
+logsource:
+    category: webserver
+detection:
+    selection:
+        uri|re: '(?i)[?&](host|cmd|ping|ip|target|file|path|name)=[^&"\s]*((%3b|;|%7c|\||%60|`)|(%24|\$)\(|%26%26|&&)'
+    condition: selection
+fields:
+    - src_ip
+    - uri
+    - status
+falsepositives:
+    - 某些老系统参数里合法带分号（例如时间戳区间）
+level: critical
+tags:
+    - attack.execution
+    - attack.t1059

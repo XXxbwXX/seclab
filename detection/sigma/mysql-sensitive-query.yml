@@ -1,0 +1,30 @@
+title: MySQL 敏感查询（系统表、机密表、文件读写）
+id: 7c2f9b10-0006-4a00-9000-000000000006
+status: experimental
+description: 查询系统表、机密表，或使用 LOAD_FILE / INTO OUTFILE 读写文件；已排除采集器自己
+author: 心不稳（自建演练环境）
+date: 2026/12/13
+logsource:
+    product: mysql
+    service: general_log
+detection:
+    selection:
+        command_type: Query
+        argument|contains:
+            - 'mysql.user'
+            - 'information_schema'
+            - 'corp.secrets'
+            - 'INTO OUTFILE'
+            - 'LOAD_FILE'
+            - 'SHOW GRANTS'
+    filter_collector:
+        user_host|contains: '10.10.20.61'
+    condition: selection and not filter_collector
+fields:
+    - user_host
+    - thread_id
+    - argument
+level: high
+tags:
+    - attack.collection
+    - attack.t1005

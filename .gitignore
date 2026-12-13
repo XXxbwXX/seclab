@@ -1,0 +1,31 @@
+# ==== 绝对不能公开 ====
+# 漏洞版页面：只在本地演练用，公开等于发靶子
+web/src/login.php
+web/src/search.php
+web/src/tools.php
+
+# 攻击脚本：含真实可用的 payload 和口令
+scripts/step3-attacker.sh
+scripts/step3-pivot.php
+scripts/step3-file.php
+scripts/step3-write.php
+scripts/step3-trace.php
+scripts/step5-replay.sh
+scripts/step2b-test-login.sh
+
+# 运行时数据、原始证据、自动生成的报告：含真实日志和攻击 payload
+log/data/
+log/state/
+state/
+docs/evidence/
+docs/reports/
+files/fixed/.htpasswd
+
+# 本地环境变量（里面是真实口令）
+.env
+
+# 杂项
+*.log
+.DS_Store
+__pycache__/
+*.pyc

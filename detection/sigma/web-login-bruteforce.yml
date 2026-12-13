@@ -1,0 +1,21 @@
+title: 登录接口短时间内大量失败
+id: 7c2f9b10-0004-4a00-9000-000000000004
+status: experimental
+description: 同一来源对登录接口 5 分钟内失败超过 10 次，疑似暴力破解或撞库
+author: 心不稳（自建演练环境）
+date: 2026/12/13
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-method: POST
+        cs-uri-stem|re: '/login(\.fixed)?\.php$'
+        sc-status: 200
+    timeframe: 5m
+    condition: selection | count() by src_ip > 10
+fields:
+    - src_ip
+level: medium
+tags:
+    - attack.credential_access
+    - attack.t1110

@@ -1,0 +1,21 @@
+title: MySQL 出现远程 root 连接
+id: 7c2f9b10-0005-4a00-9000-000000000005
+status: experimental
+description: general_log 里出现 root 从非 localhost 地址连接，说明业务在用高权限账号远程连库
+author: 心不稳（自建演练环境）
+date: 2026/12/13
+logsource:
+    product: mysql
+    service: general_log
+detection:
+    selection:
+        command_type: Connect
+        user_host|re: '(?i)@\s*\[(?!localhost)'
+    condition: selection
+fields:
+    - user_host
+    - thread_id
+level: medium
+tags:
+    - attack.lateral_movement
+    - attack.t1078
